@@ -2,9 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, CheckCircle2, Download, Facebook, Instagram, Leaf, Linkedin, QrCode, TrendingDown, Utensils, Zap } from "lucide-react";
-import { useState } from "react";
-
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
 
 // --- INTERFEȚE ---
 
@@ -98,40 +96,181 @@ function Step({ num, title, desc }: StepProps) {
   );
 }
 
+interface FoodCategoryCardProps {
+  emoji: string;
+  title: string;
+  desc: string;
+  color: string;
+  border: string;
+  textColor: string;
+  delay: number;
+}
+
+interface BenefitCardProps {
+  icon: ReactNode;
+  title: string;
+  desc: string;
+  color?: string;
+  iconColor?: string;
+}
+
+interface StepProps {
+  num: string;
+  title: string;
+  desc: string;
+}
+
+// --- COMPONENTA COUNTDOWN ---
+
+const TimeUnit = ({ value, label }: { value: number; label: string }) => (
+  <div className="flex flex-col items-center px-4 md:px-8">
+    <motion.span
+      key={value}
+      initial={{ y: 10, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      className="text-3xl md:text-5xl font-black text-green-600"
+    >
+      {value.toString().padStart(2, "0")}
+    </motion.span>
+    <span className="text-[10px] md:text-xs uppercase tracking-widest font-bold text-gray-400">{label}</span>
+  </div>
+);
+
+const CountdownTimer = ({ targetDate }: { targetDate: string }) => {
+  const [timeLeft, setTimeLeft] = useState({
+    zile: 0,
+    ore: 0,
+    minute: 0,
+    secunde: 0,
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = new Date(targetDate).getTime() - now;
+
+      if (distance < 0) {
+        clearInterval(timer);
+      } else {
+        setTimeLeft({
+          zile: Math.floor(distance / (1000 * 60 * 60 * 24)),
+          ore: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minute: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+          secunde: Math.floor((distance % (1000 * 60)) / 1000),
+        });
+      }
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [targetDate]);
+
+  return (
+    <div className="flex items-center justify-center bg-white border border-green-100 rounded-[2.5rem] p-8 shadow-xl shadow-green-100/50 max-w-3xl mx-auto -mt-12 relative z-20">
+      <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-green-600 text-white px-6 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
+        Lansare Oficială: 1 Iunie
+      </div>
+      <TimeUnit value={timeLeft.zile} label="Zile" />
+      <div className="h-10 w-[1px] bg-gray-100" />
+      <TimeUnit value={timeLeft.ore} label="Ore" />
+      <div className="h-10 w-[1px] bg-gray-100" />
+      <TimeUnit value={timeLeft.minute} label="Min" />
+      <div className="h-10 w-[1px] bg-gray-100" />
+      <TimeUnit value={timeLeft.secunde} label="Sec" />
+    </div>
+  );
+};
+
 export default function FoodWasteLanding() {
   const [activeTab, setActiveTab] = useState("client");
 
   return (
     <div className="bg-[#F8FAF8] min-h-screen font-sans text-gray-900 overflow-x-hidden">
       <Nav />
-      {/* --- HERO SECTION --- */},
-      <section className="relative max-w-7xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16 items-center">
+
+      {/* --- HERO SECTION --- */}
+      <section className="relative max-w-7xl mx-auto px-6 pt-32 pb-24 grid md:grid-cols-2 gap-16 items-center">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}>
           <span className="inline-flex items-center gap-2 bg-green-100 text-green-700 px-4 py-1 rounded-full text-xs font-bold mb-6">
             <Leaf size={14} /> Stop Food Waste
           </span>
-          <h1 className="text-4xl md:text-6xl font-black leading-tight mb-6">
-            Transformăm <span className="text-green-600">excesul alimentar</span> în oferte reale 🍕🥗
+          <h1 className="text-4xl md:text-6xl font-black leading-tight mb-6 italic">
+            Transformăm <span className="text-green-600">excesul alimentar</span> în oferte reale 🍕
           </h1>
-          <p className="text-gray-500 max-w-xl mb-8">
-            Aplicația care conectează restaurantele și magazinele locale cu oamenii care iubesc mâncarea bună la preț redus.
+          <p className="text-gray-500 max-w-xl mb-8 text-lg">
+            Aplicația care conectează restaurantele locale cu oamenii care iubesc mâncarea bună la preț redus.
           </p>
-          <div className="flex gap-4">
-            <button className="bg-black text-white px-6 py-3 rounded-xl flex items-center gap-3 font-semibold">
+          <div className="flex flex-wrap gap-4">
+            <button className="bg-black text-white px-8 py-4 rounded-2xl flex items-center gap-3 font-bold hover:bg-gray-800 transition-colors">
               <Download size={18} /> App Store
             </button>
-            <button className="border border-gray-200 px-6 py-3 rounded-xl font-semibold">Devino partener</button>
+            <button className="bg-white border-2 border-gray-100 px-8 py-4 rounded-2xl font-bold hover:border-green-200 transition-all">
+              Devino partener
+            </button>
           </div>
         </motion.div>
 
-        {/* FOOD IMAGES */}
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative grid grid-cols-2 gap-4">
-          <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" />
-          <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" />
-          <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" />
-          <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" />
+          <img
+            className="rounded-[2.5rem] shadow-2xl object-cover h-56 w-full"
+            src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&q=80"
+            alt="Salad"
+          />
+          <img
+            className="rounded-[2.5rem] shadow-2xl object-cover h-56 w-full mt-8"
+            src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&q=80"
+            alt="Steak"
+          />
+          <img
+            className="rounded-[2.5rem] shadow-2xl object-cover h-56 w-full -mt-8"
+            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80"
+            alt="Food"
+          />
+          <img
+            className="rounded-[2.5rem] shadow-2xl object-cover h-56 w-full"
+            src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80"
+            alt="Healthy"
+          />
         </motion.div>
       </section>
+
+      {/* --- COUNTDOWN SECTION --- */}
+      <section className="px-6 relative pb-12">
+        <CountdownTimer targetDate="2026-06-01T00:00:00" />
+      </section>
+
+      {/* --- STATS SECTION --- */}
+      <section className="py-24 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-gray-900 rounded-[3rem] p-12 text-white grid md:grid-cols-3 gap-8 text-center relative overflow-hidden"
+          >
+            <div className="relative z-10">
+              <p className="text-5xl font-black text-green-500 mb-2">15.400+</p>
+              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Mese salvate</p>
+            </div>
+            <div className="relative z-10 border-y md:border-y-0 md:border-x border-white/10 py-8 md:py-0">
+              <p className="text-5xl font-black text-white mb-2">450+</p>
+              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Business-uri active</p>
+            </div>
+            <div className="relative z-10">
+              <p className="text-5xl font-black text-green-500 mb-2">~25 RON</p>
+              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Economie medie</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* FOOD IMAGES */}
+      <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative grid grid-cols-2 gap-4">
+        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" />
+        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" />
+        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" />
+        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" />
+      </motion.div>
+
       {/* --- STATS SECTION --- */}
       <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-6">
@@ -213,13 +352,6 @@ export default function FoodWasteLanding() {
               </motion.div>
             ))}
           </div>
-
-          <motion.button
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center gap-2 font-bold text-green-600 hover:text-green-700 transition-colors"
-          >
-            Vezi harta magazinelor partenere <ArrowRight size={18} />
-          </motion.button>
         </div>
 
         {/* Partea Vizuală - Food Display */}
@@ -413,7 +545,7 @@ export default function FoodWasteLanding() {
                   title="Explorează harta"
                   desc="Vezi ce restaurante sau cofetării din jurul tău au oferte active chiar acum."
                 />
-                <Step num="02" title="Rezervă oferta" desc="Plătești securizat în app și primești voucherul tău digital instantaneu." />
+                <Step num="02" title="Rezervă oferta" desc="Colectezi oferta rapid în app și primești voucherul tău digital instantaneu." />
                 <Step num="03" title="Ridică pachetul" desc="Mergi la locație, arăți codul QR și te bucuri de mâncare salvată." />
               </div>
             </div>
