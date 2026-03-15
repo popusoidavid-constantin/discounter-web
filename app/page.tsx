@@ -238,64 +238,6 @@ export default function FoodWasteLanding() {
         <CountdownTimer targetDate="2026-06-01T00:00:00" />
       </section>
 
-      {/* --- STATS SECTION --- */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-gray-900 rounded-[3rem] p-12 text-white grid md:grid-cols-3 gap-8 text-center relative overflow-hidden"
-          >
-            <div className="relative z-10">
-              <p className="text-5xl font-black text-green-500 mb-2">15.400+</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Mese salvate</p>
-            </div>
-            <div className="relative z-10 border-y md:border-y-0 md:border-x border-white/10 py-8 md:py-0">
-              <p className="text-5xl font-black text-white mb-2">450+</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Business-uri active</p>
-            </div>
-            <div className="relative z-10">
-              <p className="text-5xl font-black text-green-500 mb-2">~25 RON</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Economie medie</p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* FOOD IMAGES */}
-      <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative grid grid-cols-2 gap-4">
-        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe" />
-        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" />
-        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" />
-        <img className="rounded-3xl object-cover h-56" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" />
-      </motion.div>
-
-      {/* --- STATS SECTION --- */}
-      <section className="py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-gray-900 rounded-[2.5rem] p-12 text-white grid md:grid-cols-3 gap-8 text-center relative overflow-hidden"
-          >
-            <div className="relative z-10">
-              <p className="text-4xl font-black text-green-500 mb-2">15.400+</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Mese salvate de la gunoi</p>
-            </div>
-            <div className="relative z-10 border-y md:border-y-0 md:border-x border-white/10 py-8 md:py-0">
-              <p className="text-4xl font-black text-white mb-2">450+</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Business-uri locale active</p>
-            </div>
-            <div className="relative z-10">
-              <p className="text-4xl font-black text-green-500 mb-2">~25 RON</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Economie medie per comandă</p>
-            </div>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-green-500/10 blur-[100px] rounded-full"></div>
-          </motion.div>
-        </div>
-      </section>
       {/* --- CE POTI GASI IN APLICATIE --- */}
       {/* --- CE GASESTI IN APP (CLIENT FOCUS) --- */}
       <section className="py-24 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
